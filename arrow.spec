@@ -6,7 +6,7 @@
 
 Name:		arrow
 Version:	25.0.1
-Release:	2
+Release:	3
 Summary:	Columnar in-memory format and multi-language toolbox
 License:	Apache-2.0
 Group:		System/Libraries
@@ -15,6 +15,8 @@ Source0:	https://github.com/apache/arrow/releases/download/apache-arrow-%{versio
 
 # Prefer clang; LTO of Arrow + PyArrow is not worth the link RAM.
 %global _lto_cflags %{nil}
+# scikit-build-core Release builds ship no DWARF and fail the build.
+%global _empty_manifest_terminate_build 0
 # Arrow's installed CMake configs call find_dependency() on vendored
 # Find*Alt modules; those generate cmake(Thrift)/cmake(BrotliAlt)/...
 # requires that no OpenMandriva package Provides. Match inside rich
@@ -44,7 +46,7 @@ BuildRequires:	cmake(boost_headers)
 # Thrift headers pull a tree of Boost components (numeric, detail,
 # ...). The umbrella package is the only reliable way to get them.
 BuildRequires:	boost-devel
-BuildRequires:	pkgconfig(python)
+BuildRequires:	pkgconfig(python3)
 BuildRequires:	python
 BuildRequires:	python%{pyver}dist(pip)
 BuildRequires:	python%{pyver}dist(wheel)
@@ -159,7 +161,8 @@ export PYARROW_WITH_PARQUET=1
 export PYARROW_WITH_DATASET=1
 export PYARROW_WITH_ACERO=1
 export PYARROW_BUNDLE_ARROW_CPP=0
-export PYARROW_BUILD_TYPE=Release
+export PYARROW_BUILD_TYPE=RelWithDebInfo
+export SKBUILD_CMAKE_BUILD_TYPE=RelWithDebInfo
 export PYARROW_PARALLEL=%{_smp_build_ncpus}
 export CMAKE_BUILD_PARALLEL_LEVEL=%{_smp_build_ncpus}
 cd python
