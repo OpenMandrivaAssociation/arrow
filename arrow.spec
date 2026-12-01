@@ -1,12 +1,12 @@
 # Apache Arrow C++ + PyArrow. Version must stay in lock-step: pyarrow
-# links the same SONAME (major*100 + minor → 25.0.x = 2500).
-%define major 2500
+# links the same SONAME (major*100 + minor → 26.0.x = 2600).
+%define major 2600
 %define libname %{mklibname arrow %{major}}
 %define devname %{mklibname -d arrow}
 
 Name:		arrow
-Version:	25.0.1
-Release:	4
+Version:	26.0.1
+Release:	1
 Summary:	Columnar in-memory format and multi-language toolbox
 License:	Apache-2.0
 Group:		System/Libraries
