@@ -39,6 +39,7 @@ BuildRequires:	pkgconfig(libbrotlienc)
 BuildRequires:	pkgconfig(zlib)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(RapidJSON)
+BuildRequires:	pkgconfig(simdjson)
 BuildRequires:	pkgconfig(thrift)
 # cmake itself Provides: cmake(Boost) with no version; the headers
 # live in lib64boost-core-devel as cmake(boost_headers).
