@@ -39,7 +39,8 @@ BuildRequires:	pkgconfig(libbrotlienc)
 BuildRequires:	pkgconfig(zlib)
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(RapidJSON)
-BuildRequires:	pkgconfig(simdjson)
+# Arrow 26 calls find_package(simdjson) and rejects anything older than 4.3.
+BuildRequires:	pkgconfig(simdjson) >= 4.3.0
 BuildRequires:	pkgconfig(thrift)
 # cmake itself Provides: cmake(Boost) with no version; the headers
 # live in lib64boost-core-devel as cmake(boost_headers).
