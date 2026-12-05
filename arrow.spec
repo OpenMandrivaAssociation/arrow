@@ -41,6 +41,8 @@ BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(RapidJSON)
 # Arrow 26 calls find_package(simdjson) and rejects anything older than 4.3.
 BuildRequires:	pkgconfig(simdjson) >= 4.3.0
+# arrow::util::Uri needs pkg-config module liburiparser >= 0.9.6.
+BuildRequires:	pkgconfig(liburiparser) >= 0.9.6
 BuildRequires:	pkgconfig(thrift)
 # cmake itself Provides: cmake(Boost) with no version; the headers
 # live in lib64boost-core-devel as cmake(boost_headers).
@@ -82,6 +84,7 @@ Requires:	pkgconfig(libzstd)
 Requires:	pkgconfig(libbrotlidec)
 Requires:	pkgconfig(re2)
 Requires:	pkgconfig(libutf8proc)
+Requires:	pkgconfig(liburiparser)
 Provides:	%{name}-devel = %{EVRD}
 
 %description -n %{devname}
