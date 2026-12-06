@@ -6,7 +6,7 @@
 
 Name:		arrow
 Version:	26.0.1
-Release:	1
+Release:	2
 Summary:	Columnar in-memory format and multi-language toolbox
 License:	Apache-2.0
 Group:		System/Libraries
@@ -43,7 +43,8 @@ BuildRequires:	pkgconfig(RapidJSON)
 BuildRequires:	pkgconfig(simdjson) >= 4.3.0
 # arrow::util::Uri needs pkg-config module liburiparser >= 0.9.6.
 BuildRequires:	pkgconfig(liburiparser) >= 0.9.6
-BuildRequires:	pkgconfig(thrift)
+# 0.25.0 renames the SONAME to libthrift-0.25.0.so.
+BuildRequires:	pkgconfig(thrift) >= 0.25.0
 # cmake itself Provides: cmake(Boost) with no version; the headers
 # live in lib64boost-core-devel as cmake(boost_headers).
 BuildRequires:	cmake(boost_headers)
@@ -77,7 +78,8 @@ Shared Arrow, Acero, Dataset and Parquet libraries.
 Summary:	Development files for %{name}
 Group:		Development/C
 Requires:	%{libname}%{?_isa} = %{EVRD}
-Requires:	pkgconfig(thrift)
+# 0.25.0 renames the SONAME to libthrift-0.25.0.so.
+Requires:	pkgconfig(thrift) >= 0.25.0
 Requires:	pkgconfig(snappy)
 Requires:	pkgconfig(liblz4)
 Requires:	pkgconfig(libzstd)
