@@ -2,11 +2,12 @@
 # links the same SONAME (major*100 + minor → 26.0.x = 2600).
 %define major 2600
 %define libname %{mklibname arrow %{major}}
+%define oldlibname %{mklibname arrow 2500}}
 %define devname %{mklibname -d arrow}
 
 Name:		arrow
 Version:	26.0.1
-Release:	2
+Release:	3
 Summary:	Columnar in-memory format and multi-language toolbox
 License:	Apache-2.0
 Group:		System/Libraries
@@ -70,6 +71,7 @@ Hugging Face datasets.
 %package -n %{libname}
 Summary:	Shared libraries for %{name}
 Group:		System/Libraries
+%rename %{oldlibname}
 
 %description -n %{libname}
 Shared Arrow, Acero, Dataset and Parquet libraries.
