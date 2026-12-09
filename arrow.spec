@@ -7,7 +7,7 @@
 
 Name:		arrow
 Version:	26.0.1
-Release:	4
+Release:	5
 Summary:	Columnar in-memory format and multi-language toolbox
 License:	Apache-2.0
 Group:		System/Libraries
@@ -72,7 +72,7 @@ Hugging Face datasets.
 Summary:	Shared libraries for %{name}
 Group:		System/Libraries
 %rename %{oldlibname}
-Obsoletes:	%{_lib}arrow2500-25.0.1
+Obsoletes: %{_lib}arrow2500 < 26.0.1
 
 %description -n %{libname}
 Shared Arrow, Acero, Dataset and Parquet libraries.
